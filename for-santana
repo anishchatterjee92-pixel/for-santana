@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6ec, #fff);
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #ff4d6d;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 20px rgba(255,77,109,0.3);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px rgba(255,77,109,0.4);
+    }
+    .hidden {
+      display: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hearts span {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-110vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="step1">
+    <h1>Hey Santana ❤️</h1>
+    <p>
+      It’s been a year of us — of laughs, comfort, chaos, and calm.
+      And honestly… every day with you feels like home.
+    </p>
+    <button onclick="nextStep()">Continue</button>
+  </div>  <div class="card hidden" id="step2">
+    <h1>One Simple Question 💌</h1>
+    <p>
+      We’re already us, and I love that.
+      But I just want to make it a little more special today.
+    </p>
+    <button onclick="finalStep()">Tell me</button>
+  </div>  <div class="card hidden" id="step3">
+    <h1>Will You Be My Valentine? 🌸</h1>
+    <p>
+      Not just for today.
+      But for all the soft moments, silly fights,
+      and the forever we’re slowly building.
+    </p>
+    <button onclick="celebrate()">Yes, always 💖</button>
+  </div>  <div class="hearts" id="hearts"></div>  <script>
+    function nextStep() {
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+    }
+
+    function finalStep() {
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step3').classList.remove('hidden');
+    }
+
+    function celebrate() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('span');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.getElementById('hearts').appendChild(heart);
+      }
+    }
+  </script></body>
+</html>
